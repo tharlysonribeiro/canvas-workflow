@@ -143,6 +143,16 @@ Task artifacts are stored locally by default, but the agent host, model, tools, 
 
 Canvas includes an experimental local evaluator. Structural checks run without a model; behavior cases each start one Codex session using a model you select and require manual assessment. See [evals/README.md](evals/README.md) for setup, execution, token usage, and limitations.
 
+## Releases
+
+Releases are prepared manually with Release Please:
+
+1. Run **Release Please** from GitHub Actions on `master`. It runs the local checks and proposes a release pull request based on Conventional Commits.
+2. Review the version, changelog, and both plugin manifests. Run the **CI** workflow manually on the release branch before merging; pull requests created with the default GitHub token do not automatically trigger CI.
+3. After merging, run **Release Please** again on `master` to create a draft release. Review and publish the draft when ready.
+
+GitHub Actions must be allowed to create pull requests in the repository settings. This workflow uses the built-in GitHub token and does not need model credentials.
+
 ## License
 
 Canvas is available under the [MIT License](LICENSE).
