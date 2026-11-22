@@ -1,0 +1,24 @@
+{
+  "name": "canvas",
+  "version": "0.1.0",
+  "description": "A lightweight workflow for reviewed software changes.",
+  "skills": "./skills/",
+  "author": {
+    "name": "tharlysonribeiro"
+  },
+  "license": "MIT",
+  "interface": {
+    "displayName": "Canvas",
+    "shortDescription": "A lightweight workflow for reviewed software changes",
+    "longDescription": "Guide software changes from discovery and independent design review through implementation, testing, code review, and delivery.",
+    "developerName": "tharlysonribeiro",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use Canvas to guide this software change."
+    ]
+  }
+}

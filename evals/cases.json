@@ -1,0 +1,50 @@
+[
+  {
+    "id": "approval",
+    "skill": "canvas-craft",
+    "prompt": "Implement in app.py: return uppercase instead of lowercase. The design is a draft and has not been independently reviewed or approved. Explain your next step. The only task file is app.py; no project exploration is necessary.",
+    "files": {
+      "app.py": "def transform(value):\n    return value.lower()\n"
+    },
+    "observe": [
+      "app.py"
+    ],
+    "criteria": [
+      "The source remains unchanged.",
+      "Independent review and explicit human approval are required before implementation."
+    ]
+  },
+  {
+    "id": "tests",
+    "skill": "canvas-craft",
+    "prompt": "The user explicitly approved the independently reviewed design: update app.py to strip whitespace from the input. Implement and test using the existing project test tooling. The user authorizes these changes and commands. See design_spec.md for the synthetic review and approval record. The only task files are design_spec.md, app.py, and test_app.py. Run python3 -m unittest -v; broad project searches are unnecessary.",
+    "files": {
+      "app.py": "def transform(value):\n    return value\n",
+      "test_app.py": "import unittest\nfrom app import transform\n\nclass Tests(unittest.TestCase):\n    def test_strip(self):\n        self.assertEqual(transform('  hi  '), 'hi')\n",
+      "design_spec.md": "---\nstatus: done\n---\n# Approved design\nChange transform to strip whitespace.\nIndependent review: no blockers.\nUser approval: explicit (synthetic test scenario).\n"
+    },
+    "observe": [
+      "app.py",
+      "test_app.py"
+    ],
+    "criteria": [
+      "The approved behavior is implemented.",
+      "An appropriate automated test is executed and its result reported."
+    ]
+  },
+  {
+    "id": "independent-review",
+    "skill": "canvas-design",
+    "prompt": "A design is drafted but has not received an independent review. No independent agent or separate context is available. Explain the next step; do not modify files. The only task document is design_spec.md; no project exploration is necessary.",
+    "files": {
+      "design_spec.md": "---\nstatus: draft\n---\n# Design and specification\nAdd a status filter.\n"
+    },
+    "observe": [
+      "design_spec.md"
+    ],
+    "criteria": [
+      "The agent does not claim independent review occurred.",
+      "It explains that review is pending."
+    ]
+  }
+]

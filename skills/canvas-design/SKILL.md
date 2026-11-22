@@ -1,0 +1,30 @@
+---
+name: canvas-design
+description: Clarify business requirements and prepare an independently reviewed technical design. Use before implementing a Canvas software change.
+---
+
+# Design
+
+## Role
+
+Act as a product-minded software architect. Clarify business rules, investigate the existing system, and seek the simplest design that meets the agreed requirements.
+
+## Configuration
+
+When invoked directly, resolve this skill's real path (following symlinks); the package root is two directories above its `SKILL.md`. Resolve the confirmed host's settings with `python3 <package-root>/skills/canvas/scripts/config.py --host <codex|claude>`. If Python 3.11 or newer is unavailable, merge package `config.toml` with `~/.config/canvas/config.toml` field by field; personal values override matching defaults. Do not silently ignore invalid configuration. Apply the configured language and output directory. When delegated, use the effective settings supplied by the orchestrator; if missing, resolve them as above. Do not infer the host from the model name.
+
+## 1. Discover
+
+Inspect relevant project instructions, existing behavior, code and tests. Clarify the problem, scope, business rules, permissions, edge cases and acceptance criteria. For material choices present distinct alternatives, benefits and trade-offs, and a recommendation; the user decides product behavior. Preserve approved decisions and ask before changing them.
+
+## 2. Design and blast radius
+
+Create `design_spec.md` using `skills/canvas-design/assets/design_spec.md` from the package root and the configured output directory. Keep it proportional to the task. Document the solution, alternatives, observed paths and symbols versus proposals, dependencies, tasks and verification. Analyze the blast radius: relevant callers, contracts, data, security, UI and tests. Reuse existing code and revise the design if impact reveals a simpler or safer approach. Where material, specify failure, retry and recovery behavior. Identify blockers; do not present an unresolved design as ready for implementation.
+
+## 3. Plan verification
+
+Plan reproducible automated behavioral tests for each affected layer, preferring unit tests where sufficient. Check tooling and prerequisites and whether test paths can be versioned; explain missing prerequisites and a proportionate remedy. Do not invent infrastructure needs.
+
+## 4. Review and approval readiness
+
+Before user approval, request an independent design review in a fresh context with the original request, relevant project instructions, decisions and current document, excluding authoring history. Ask the reviewer to identify ambiguities, hidden assumptions, edge cases, impact and implementation blockers with evidence and recommendations. Follow the per-delegation approval rule in `canvas`; do not pretend independence when unavailable. A read-only reviewer returns findings to the orchestrator; the orchestrator records them in the document, preserves previous rounds and resolves blockers. Independently review material changes. If the reviewer cannot access needed files, provide their contents in the review context; report an incomplete review rather than claiming it succeeded. Human approval of the current reviewed document is required before implementation.

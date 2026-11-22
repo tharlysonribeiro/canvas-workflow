@@ -1,0 +1,6 @@
+language = "en"
+user_name = ""
+output_dir = "docs/canvas"
+
+# Model settings are optional. Without them, the agent host chooses the model.
+# Configure personal preferences in ~/.config/canvas/config.toml.

@@ -1,0 +1,17 @@
+{
+  "name": "canvas-workflow",
+  "interface": {
+    "displayName": "Canvas Workflow"
+  },
+  "plugins": [
+    {
+      "name": "canvas",
+      "source": "./",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
