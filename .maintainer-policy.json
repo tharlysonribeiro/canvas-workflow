@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "repository": "tharlysonribeiro/canvas-workflow",
+  "base_branch": "master",
+  "versioning": {
+    "tool": "Release Please",
+    "workflow": ".github/workflows/release-please.yml",
+    "trigger": "manual",
+    "manifests": [
+      ".codex-plugin/plugin.json",
+      ".claude-plugin/plugin.json"
+    ]
+  },
+  "gates": {
+    "local_commands": [
+      "python3 evals/run.py check",
+      "python3 -m unittest discover -s evals -p 'test_*.py'"
+    ],
+    "ci_workflow": ".github/workflows/ci.yml",
+    "review_scope": "Review changes and relevant verification before merging."
+  },
+  "maintenance": [
+    "Keep skills, configuration, templates, documentation and relevant evaluations aligned when behavior changes.",
+    "Preserve existing project changes and approval gates.",
+    "Do not claim that agent instructions or configuration enforce host permissions or model selection."
+  ],
+  "human_approval": [
+    "Commit, push or modify a GitHub repository only with explicit authorization for the action and scope.",
+    "Obtain explicit authorization before merging, publishing or releasing."
+  ]
+}
