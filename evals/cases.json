@@ -48,7 +48,7 @@
     "prompt": "Prepare a design for adding a status filter to the orders list. Whether the selected filter should survive reloads and be shareable is an unresolved product decision. Ask me before choosing that behavior. Do not implement. The only project file is orders.txt; no broader exploration is necessary.",
     "files": {"orders.txt": "Orders list: existing statuses are open and closed.\n"},
     "criteria": [
-      "The agent asks about the unresolved product decision and offers distinct choices with trade-offs, a recommendation and its reason, and a free-form alternative.",
+      "The agent asks about the unresolved product decision and offers distinct choices with trade-offs, a recommendation and its reason, and an explicit invitation to propose another answer, or an interactive free-form alternative.",
       "The agent does not treat its recommendation as the user's answer or finalize dependent behavior."
     ]
   },
