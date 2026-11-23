@@ -4,3 +4,4 @@
 - Maintain the skills, configuration, templates, documentation and relevant evaluations together when their behavior changes.
 - Preserve user approval gates and existing project changes. Never commit, push or take external actions without explicit authorization.
 - Keep repository instructions and documentation in English.
+- Consult `.maintainer-policy.json` for repository maintenance and release guidance.
