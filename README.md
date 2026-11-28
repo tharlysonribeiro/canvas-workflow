@@ -63,7 +63,8 @@ The repository also includes a Claude Code plugin manifest; its installation has
 
 ```mermaid
 flowchart LR
-    request([Request]) --> design["Design & specification"]
+    request([Request]) --> clarify["Clarify"]
+    clarify --> design["Design & specification"]
     design --> design_review["Independent design review"]
     design_review --> approval{"Human approval"}
     approval -->|Approved| craft["Implementation & tests"]
@@ -73,6 +74,8 @@ flowchart LR
 ```
 
 The workflow scales its investigation, design detail, and verification to the change. The user approves the independently reviewed design specification before implementation. Material changes to the approved package require a new review and approval. Each subagent call requires explicit approval; independent tasks can run in parallel after individual approvals.
+
+Clarify is part of Design: Canvas investigates the request and asks only about consequential unresolved decisions. Each question offers distinct choices with benefits and trade-offs, a recommendation with its reasoning, and room for a different answer. If the task is clear, there may be no questions. Relevant answers and assumptions are recorded in the design for later stages.
 
 A read-only reviewer returns findings to the orchestrator, which records them in the same document. If a separate review context or sufficient source material is unavailable, Canvas reports the limitation rather than claiming an independent review took place.
 

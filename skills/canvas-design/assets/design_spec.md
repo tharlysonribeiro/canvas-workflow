@@ -12,6 +12,10 @@ status: draft
 
 <!-- Business rules, decisions and verifiable outcomes. -->
 
+## Clarifications and assumptions
+
+<!-- Relevant questions and actual user answers or decisions; distinguish assumptions. Omit when unnecessary. -->
+
 ## Technical design
 
 <!-- Existing code, proposed approach, affected paths and symbols, and relevant impact. -->

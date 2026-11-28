@@ -23,7 +23,7 @@ For each delegation, use `models.<host>.<skill-name>`, then `models.<host>.defau
 
 Resolve the following skill paths from the package root.
 
-1. Inspect project instructions and pre-existing changes. Clarify the request with proportionate investigation. For material product choices offer distinct alternatives with trade-offs and a recommendation; leave product decisions to the user.
+1. Inspect project instructions and pre-existing changes. Follow the Clarify stage in `skills/canvas-design/SKILL.md` to investigate and resolve material decisions before dependent design work.
 2. Follow `skills/canvas-design/SKILL.md` to prepare `design_spec.md`, including business rules, technical approach, blast radius, tasks and tests. Obtain an independent design review in a fresh context. Resolve blockers and independently review material changes. If independent review is unavailable, disclose it; do not claim it happened. Obtain explicit human approval of the current independently reviewed document before implementation. Material changes invalidate approval. Do not implement with unresolved blockers.
 3. Follow `skills/canvas-craft/SKILL.md` to implement and test the approved change. Stop affected work if a material decision arises; update, review and obtain approval again.
 4. Follow `skills/canvas-review/SKILL.md` for independent code review. Resolve relevant findings and verify fixes without an automatic review loop. Summarize changes, actual tests, results and limitations; do not claim readiness if essential behavior remains unverified.

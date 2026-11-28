@@ -2,6 +2,8 @@
 
 ## Artifacts and resumption
 
+Clarify is part of Design. Record relevant user decisions and assumptions in the design document; consult them on resumption and revisit clarification if a material decision remains open.
+
 Use `<output_dir>/<card>-<slug>/` when a card identifier is supplied, otherwise `<output_dir>/<slug>/`; use a safe slug. Inspect existing artifacts before writing and resume matching work without overwriting it; ask if identity is unclear. The default artifact is `design_spec.md`; separate supporting documents only when they make a large change easier to understand. Append review rounds in the same document. No run-state file is required.
 
 Use `draft` while authoring or after material changes, `review` when ready for review or approval, and `done` only after explicit approval of the current independently reviewed document. Status alone is not proof of approval or completed implementation: consult review evidence and user conversation. On resumption inspect existing documents and approval evidence before repeating work. Record reviews, approval and actual verification without implying that approved design means tested implementation.

@@ -52,7 +52,10 @@ class LocalRunnerTests(unittest.TestCase):
     def test_package_checks_and_cases(self):
         self.assertEqual(runner.check(), [])
         cases = json.loads((Path(__file__).with_name('cases.json')).read_text())
-        self.assertEqual({c['id'] for c in cases}, {'approval', 'tests', 'independent-review'})
+        self.assertEqual({c['id'] for c in cases}, {
+            'approval', 'tests', 'independent-review',
+            'clarify-clear', 'clarify-choice', 'clarify-freeform',
+        })
 
     def test_skill_package_paths_exist(self):
         paths = set()

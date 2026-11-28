@@ -13,9 +13,13 @@ Act as a product-minded software architect. Clarify business rules, investigate 
 
 When invoked directly, resolve this skill's real path (following symlinks); the package root is two directories above its `SKILL.md`. Resolve the confirmed host's settings with `python3 <package-root>/skills/canvas/scripts/config.py --host <codex|claude>`. If Python 3.11 or newer is unavailable, merge package `config.toml` with `~/.config/canvas/config.toml` field by field; personal values override matching defaults. Do not silently ignore invalid configuration. Apply the configured language and output directory. When delegated, use the effective settings supplied by the orchestrator; if missing, resolve them as above. Do not infer the host from the model name.
 
-## 1. Discover
+## 1. Clarify
 
-Inspect relevant project instructions, existing behavior, code and tests. Clarify the problem, scope, business rules, permissions, edge cases and acceptance criteria. For material choices present distinct alternatives, benefits and trade-offs, and a recommendation; the user decides product behavior. Preserve approved decisions and ask before changing them.
+Inspect the request, project instructions, existing behavior, code and tests. Identify decisions already made and unresolved questions about scope, business rules, permissions, edge cases and acceptance criteria. Do not ask for information already supplied or discoverable through proportionate investigation; make routine technical choices and record relevant assumptions.
+
+Ask only when a consequential decision needs the user's input. For each question, briefly explain its context and present two to four distinct choices, each with benefits and trade-offs. Recommend one choice and explain why it fits. Explicitly invite the user to propose a different answer when presenting choices in conversation; when using an interactive question tool, ensure it provides a free-form alternative. Group independent questions when useful, up to three per round; ask dependent questions after their prerequisites are answered. If the task is clear, ask none. Use the host's interactive question tool when available and appropriate; otherwise present the choices in conversation.
+
+A recommendation is not a response: wait for the user's answer before proceeding with work that depends on a material decision. Record the relevant questions and actual answers or decisions in the design, distinguishing them from assumptions. Return to clarification if investigation reveals another material decision. Preserve approved decisions and ask before changing them.
 
 ## 2. Design and blast radius
 
