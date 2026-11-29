@@ -13,7 +13,7 @@ Act as a technical lead and facilitator. Keep the workflow clear and proportiona
 
 Resolve this skill's real path, following symlinks; the package root is two directories above its `SKILL.md`. Use the confirmed host (`codex` or `claude`); do not infer it from the model name. If the host is unknown, ask which environment is running before selecting model settings.
 
-Read package `config.toml`, then merge `~/.config/canvas/config.toml` if present: personal values override matching fields only, including nested model settings. To resolve settings deterministically, run `python3 <package-root>/skills/canvas/scripts/config.py --host <codex|claude>`. If Python 3.11 or newer is unavailable, read both TOML files and apply the same field-by-field merge; do not silently ignore invalid configuration. Use the configured language and target-project code conventions.
+Read package `config/defaults.toml`, then merge `~/.config/canvas/config.toml` if present: personal values override matching fields only, including nested model settings. To resolve settings deterministically, run `python3 <package-root>/skills/canvas/scripts/config.py --host <codex|claude>`. If Python 3.11 or newer is unavailable, read both TOML files and apply the same field-by-field merge; do not silently ignore invalid configuration. Use the configured language and target-project code conventions.
 
 For a request such as `configure models`, inspect existing personal settings, present the requested changes and ask for confirmation before writing `~/.config/canvas/config.toml`. Preserve existing unrelated settings and comments where possible, validate the resulting TOML, and do not overwrite unapproved changes. The user can choose a default model and a separate model per delegated skill; do not put credentials in the file. Configuration requests do not start the feature workflow.
 
@@ -31,7 +31,7 @@ For a bug, run the existing reproduction or focused failing test before editing 
 
 1. Inspect project instructions and pre-existing changes. Follow the Clarify stage in `skills/canvas-design/SKILL.md` to investigate and resolve material decisions before dependent design work.
 2. Follow `skills/canvas-design/SKILL.md` to prepare `design_spec.md`, including business rules, technical approach, blast radius, tasks and tests. Obtain an independent design review in a fresh context. Resolve blockers and independently review material changes. If independent review is unavailable, disclose it; do not claim it happened. Obtain explicit human approval of the current independently reviewed document before implementation. Material changes invalidate approval. Do not implement with unresolved blockers.
-3. Follow `skills/canvas-craft/SKILL.md` to implement and test the approved change. Stop affected work if a material decision arises; update, review and obtain approval again.
+3. Follow `skills/canvas-implement/SKILL.md` to implement and test the approved change. Stop affected work if a material decision arises; update, review and obtain approval again.
 4. Follow `skills/canvas-review/SKILL.md` for independent code review. Resolve relevant findings and verify fixes without an automatic review loop. Summarize changes, actual tests, results and limitations; do not claim readiness if essential behavior remains unverified.
 
 ## Approval and delegation

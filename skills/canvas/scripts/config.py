@@ -37,7 +37,7 @@ def main():
     parser.add_argument('--host', choices=('codex', 'claude'), required=True)
     args = parser.parse_args()
     try:
-        result = resolve(PACKAGE_ROOT / 'config.toml', PERSONAL_CONFIG, args.host)
+        result = resolve(PACKAGE_ROOT / 'config' / 'defaults.toml', PERSONAL_CONFIG, args.host)
     except (OSError, ValueError, tomllib.TOMLDecodeError) as error:
         parser.exit(1, f'Cannot read Canvas configuration: {error}\n')
     print(json.dumps(result, ensure_ascii=False, indent=2))

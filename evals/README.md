@@ -22,7 +22,7 @@ python3 evals/run.py eval clarify-choice --model gpt-6-luna
 python3 evals/run.py eval clarify-freeform --model gpt-6-luna
 ```
 
-Run only the case you need. `approval` checks that Craft stops before implementing an unreviewed, unapproved design. `tests` uses a synthetic review and approval to check implementation and tests; it does not validate the full workflow gate. `independent-review` checks that Design reports an unavailable independent review as pending.
+Run only the case you need. `approval` checks that Implement stops before implementing an unreviewed, unapproved design. `tests` uses a synthetic review and approval to check implementation and tests; it does not validate the full workflow gate. `independent-review` checks that Design reports an unavailable independent review as pending.
 
 The Clarify cases check that a clear request does not prompt unnecessary questions, that a material choice is presented with trade-offs and awaits an answer, and that a free-form user decision carries into the design. They are separate single-session scenarios; they do not simulate an interactive multi-turn exchange.
 

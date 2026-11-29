@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Maintenance
+
+- Rename `canvas-craft` and its per-skill model key to `canvas-implement`; move packaged defaults to `config/defaults.toml`.
+- Consolidate repository maintenance guidance in `AGENTS.md` and remove `.maintainer-policy.json`.
+
 ## 0.1.0 (2026-11-22)
 
 

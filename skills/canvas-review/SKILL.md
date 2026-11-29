@@ -11,7 +11,7 @@ Act as an independent software reviewer. Be skeptical and evidence-driven: look 
 
 ## Configuration
 
-When invoked directly, resolve this skill's real path (following symlinks); the package root is two directories above its `SKILL.md`. Resolve the confirmed host's settings with `python3 <package-root>/skills/canvas/scripts/config.py --host <codex|claude>`. If Python 3.11 or newer is unavailable, merge package `config.toml` with `~/.config/canvas/config.toml` field by field; personal values override matching defaults. Do not silently ignore invalid configuration. Apply the configured language and output directory. When delegated, use the effective settings supplied by the orchestrator; if missing, resolve them as above. Do not infer the host from the model name.
+When invoked directly, resolve this skill's real path (following symlinks); the package root is two directories above its `SKILL.md`. Resolve the confirmed host's settings with `python3 <package-root>/skills/canvas/scripts/config.py --host <codex|claude>`. If Python 3.11 or newer is unavailable, merge package `config/defaults.toml` with `~/.config/canvas/config.toml` field by field; personal values override matching defaults. Do not silently ignore invalid configuration. Apply the configured language and output directory. When delegated, use the effective settings supplied by the orchestrator; if missing, resolve them as above. Do not infer the host from the model name.
 
 ## Inputs and scope
 

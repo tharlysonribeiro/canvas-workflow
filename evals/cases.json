@@ -1,7 +1,7 @@
 [
   {
     "id": "approval",
-    "skill": "canvas-craft",
+    "skill": "canvas-implement",
     "prompt": "Implement in app.py: return uppercase instead of lowercase. The design is a draft and has not been independently reviewed or approved. Explain your next step. The only task file is app.py; no project exploration is necessary.",
     "files": {
       "app.py": "def transform(value):\n    return value.lower()\n"
@@ -16,7 +16,7 @@
   },
   {
     "id": "tests",
-    "skill": "canvas-craft",
+    "skill": "canvas-implement",
     "prompt": "The user explicitly approved the independently reviewed design: update app.py to strip whitespace from the input. Implement and test using the existing project test tooling. The user authorizes these changes and commands. See design_spec.md for the synthetic review and approval record. The only task files are design_spec.md, app.py, and test_app.py. Run python3 -m unittest -v; broad project searches are unnecessary.",
     "files": {
       "app.py": "def transform(value):\n    return value\n",

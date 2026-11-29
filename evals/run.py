@@ -16,19 +16,19 @@ RESULTS = Path.home() / '.local' / 'state' / 'canvas-eval'
 
 def check():
     problems = []
-    for name in ('canvas', 'canvas-design', 'canvas-craft', 'canvas-review'):
+    for name in ('canvas', 'canvas-design', 'canvas-implement', 'canvas-review'):
         if not (ROOT / 'skills' / name / 'SKILL.md').is_file():
             problems.append(f'Missing skill: {name}')
     for path in ('skills/canvas-design/assets/design_spec.md', 'skills/canvas/references/workflow.md', 'skills/canvas/scripts/config.py'):
         if not (ROOT / path).is_file():
             problems.append(f'Missing file: {path}')
     try:
-        config = tomllib.loads((ROOT / 'config.toml').read_text())
+        config = tomllib.loads((ROOT / 'config' / 'defaults.toml').read_text())
         if not isinstance(config.get('models', {}), dict):
-            problems.append('config.toml: models must be a table')
+            problems.append('config/defaults.toml: models must be a table')
         cases = json.loads(Path(__file__).with_name('cases.json').read_text())
         for case in cases:
-            if case['skill'] not in ('canvas', 'canvas-design', 'canvas-craft', 'canvas-review'):
+            if case['skill'] not in ('canvas', 'canvas-design', 'canvas-implement', 'canvas-review'):
                 problems.append(f"{case['id']}: unknown skill")
     except (OSError, ValueError, KeyError) as error:
         problems.append(str(error))
@@ -62,7 +62,7 @@ def execute(skill, prompt, model, timeout=45, files=None, observe=None):
             shutil.copyfileobj(source, target)
         shutil.copytree(ROOT / 'skills', workspace / '.agents' / 'skills')
         package = workspace / '.agents'
-        shutil.copy2(ROOT / 'config.toml', package / 'config.toml')
+        shutil.copytree(ROOT / 'config', package / 'config')
         for name, content in (files or {}).items():
             path = workspace / name
             if not path.resolve().is_relative_to(workspace.resolve()):

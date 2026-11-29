@@ -40,7 +40,7 @@ class LocalRunnerTests(unittest.TestCase):
         config_spec.loader.exec_module(config)
         with tempfile.TemporaryDirectory() as directory:
             personal = Path(directory) / 'config.toml'
-            defaults = runner.ROOT / 'config.toml'
+            defaults = runner.ROOT / 'config' / 'defaults.toml'
             missing = config.resolve(defaults, personal, 'codex')
             self.assertEqual(missing['models'], {})
             personal.write_text('[models.codex]\ndefault = "codex-model"\ncanvas-review = "review-model"\n[models.claude]\ndefault = "custom-sonnet"\n')
@@ -123,14 +123,14 @@ class LocalRunnerTests(unittest.TestCase):
                 runner.execute(runner.ROOT / 'skills/canvas', 'test', 'example-model')
 
     def test_direct_skills_can_access_shared_config_in_isolated_package(self):
-        for name in ('canvas-design', 'canvas-craft', 'canvas-review'):
+        for name in ('canvas-design', 'canvas-implement', 'canvas-review'):
             with self.subTest(skill=name), tempfile.TemporaryDirectory() as directory:
                 codex = Path(directory)
                 (codex / 'auth.json').write_text('synthetic login')
                 def fake_run(command, **kwargs):
                     package = Path(kwargs['cwd']) / '.agents'
                     self.assertTrue((package / 'skills/canvas/scripts/config.py').is_file())
-                    self.assertTrue((package / 'config.toml').is_file())
+                    self.assertTrue((package / 'config/defaults.toml').is_file())
                     return SimpleNamespace(stdout='', stderr='', returncode=0)
                 with patch.dict('os.environ', {'CODEX_HOME': str(codex)}), patch.object(runner.subprocess, 'run', side_effect=fake_run):
                     runner.execute(runner.ROOT / 'skills' / name, 'test', 'example-model')
@@ -157,7 +157,7 @@ class LocalRunnerTests(unittest.TestCase):
             (codex / 'auth.json').write_text('synthetic login')
             with patch.dict('os.environ', {'CODEX_HOME': str(codex)}), patch.object(runner.subprocess, 'run') as call:
                 with self.assertRaisesRegex(ValueError, 'Unsafe observed path'):
-                    runner.execute(runner.ROOT / 'skills' / 'canvas-craft', 'test', 'model', observe=['../escape'])
+                    runner.execute(runner.ROOT / 'skills' / 'canvas-implement', 'test', 'model', observe=['../escape'])
                 call.assert_not_called()
 
     def test_rejects_observed_symlink_outside_workspace(self):
@@ -169,7 +169,7 @@ class LocalRunnerTests(unittest.TestCase):
                 return SimpleNamespace(stdout='', stderr='', returncode=0)
             with patch.dict('os.environ', {'CODEX_HOME': str(codex)}), patch.object(runner.subprocess, 'run', side_effect=fake_run):
                 with self.assertRaisesRegex(ValueError, 'Unsafe observed path'):
-                    runner.execute(runner.ROOT / 'skills' / 'canvas-craft', 'test', 'model', observe=['output.txt'])
+                    runner.execute(runner.ROOT / 'skills' / 'canvas-implement', 'test', 'model', observe=['output.txt'])
 
     def test_rejects_fixture_path_outside_workspace(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -177,7 +177,7 @@ class LocalRunnerTests(unittest.TestCase):
             (codex / 'auth.json').write_text('synthetic login')
             with patch.dict('os.environ', {'CODEX_HOME': str(codex)}):
                 with self.assertRaisesRegex(ValueError, 'Unsafe case path'):
-                    runner.execute(runner.ROOT / 'skills' / 'canvas-craft', 'test', 'example-model', files={'../escape': 'x'})
+                    runner.execute(runner.ROOT / 'skills' / 'canvas-implement', 'test', 'example-model', files={'../escape': 'x'})
 
 
 if __name__ == '__main__':
