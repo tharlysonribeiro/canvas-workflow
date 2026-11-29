@@ -17,6 +17,10 @@ When invoked directly, resolve this skill's real path (following symlinks); the 
 
 Require evidence that the current `design_spec.md` was independently reviewed and explicitly approved by the user and has no implementation blockers. Otherwise stop and explain what is missing.
 
+## Task-specific verification
+
+For bugs, reproduce the failure when feasible and verify the fix on the same surface. When a focused regression test is practical, run it before and after the fix. For features, exercise the observable behavior through the real interface when practical. For refactors, establish a baseline and compare behavior afterward. Record limitations when the original surface is unavailable.
+
 ## Implement
 
 Read project instructions and the approved document, preserve existing changes, and reuse local conventions and components. Implement only the assigned scope and keep task progress visible.

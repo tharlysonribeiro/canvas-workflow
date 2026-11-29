@@ -14,12 +14,12 @@
   <td><a href="#get-started"><img src="https://img.shields.io/badge/Claude%20Code-plugin-d97757?style=flat-square" alt="Claude Code plugin"></a></td>
   <td><a href="evals/README.md"><img src="https://img.shields.io/badge/tests-Python%203.11%2B-475569?style=flat-square&logo=python&logoColor=white" alt="Local tests: Python 3.11 or newer"></a></td>
   <td><a href="#skills"><img src="https://img.shields.io/badge/workflow-Agent%20Skills-7c3aed?style=flat-square" alt="Workflow based on agent skills"></a></td>
-  <td><a href="#workflow"><img src="https://img.shields.io/badge/approval-human%20review-0f766e?style=flat-square" alt="Human approval before implementation"></a></td>
+  <td><a href="#workflow"><img src="https://img.shields.io/badge/approval-human%20review-0f766e?style=flat-square" alt="Human approval for structured design"></a></td>
 </tr></table>
 
 **A lightweight workflow for building software with coding agents.**
 
-Canvas takes a change from an initial request to a reviewed design, implementation, and handoff. It combines focused skills, independent review, automated tests, and human decisions in a workflow that adapts to the size of the task.
+Canvas guides a change from an initial request to implementation and handoff, with a reviewed design for changes that need one. It combines focused skills, independent review, automated tests, and human decisions in a workflow that adapts to the size of the task.
 
 [Get started](#get-started) · [Workflow](#workflow) · [Skills](#skills) · [Configuration](#configuration) · [Evaluations](evals/README.md)
 
@@ -30,7 +30,7 @@ Coding agents can move quickly, but a useful change also needs clear requirement
 - **Understand before changing.** Explore the project, clarify business rules, and reuse existing patterns.
 - **Design for the real impact.** Document the affected code and contracts, including the blast radius of the proposed change.
 - **Review independently.** Give the reviewer a fresh context and resolve blocking findings before implementation.
-- **Build with evidence.** Implement against the approved design, test the affected layers, and report what was and was not verified.
+- **Build with evidence.** Verify the changed behavior and report what was and was not checked. Structured work follows an approved design.
 - **Keep decisions visible.** Store the design, specification, and review evidence together alongside the project, and ask before each subagent delegation.
 
 > [!NOTE]
@@ -63,17 +63,18 @@ The repository also includes a Claude Code plugin manifest; its installation has
 
 ```mermaid
 flowchart LR
-    request([Request]) --> clarify["Clarify"]
+    request([Request]) -->|Localized and authorized| short["Implement & verify"] --> handoff([Handoff])
+    request -->|Structured| clarify["Clarify"]
     clarify --> design["Design & specification"]
     design --> design_review["Independent design review"]
     design_review --> approval{"Human approval"}
     approval -->|Approved| craft["Implementation & tests"]
     approval -->|Changes requested| design
     craft --> code_review["Independent code review"]
-    code_review --> handoff([Handoff])
+    code_review --> handoff
 ```
 
-The workflow scales its investigation, design detail, and verification to the change. The user approves the independently reviewed design specification before implementation. Material changes to the approved package require a new review and approval. Each subagent call requires explicit approval; independent tasks can run in parallel after individual approvals.
+For an authorized, clearly specified localized change, Canvas can implement and verify directly without a design document. Changes to public contracts, migrations, unresolved product decisions, and requests for formal design use the structured workflow above. In that workflow, the user approves the independently reviewed design specification before implementation. Material changes to the approved package require a new review and approval. Each subagent call requires explicit approval; independent tasks can run in parallel after individual approvals.
 
 Clarify is part of Design: Canvas investigates the request and asks only about consequential unresolved decisions. Each question offers distinct choices with benefits and trade-offs, a recommendation with its reasoning, and room for a different answer. If the task is clear, there may be no questions. Relevant answers and assumptions are recorded in the design for later stages.
 
@@ -146,16 +147,10 @@ Task artifacts are stored locally by default, but the agent host, model, tools, 
 
 Canvas includes an experimental local evaluator. Structural checks run without a model; behavior cases each start one Codex session using a model you select and require manual assessment. See [evals/README.md](evals/README.md) for setup, execution, token usage, and limitations.
 
-## Releases
-
-Releases are prepared manually with Release Please:
-
-1. Run **Release Please** from GitHub Actions on `master`. It runs the local checks and proposes a release pull request based on Conventional Commits.
-2. Review the version, changelog, and both plugin manifests. Run the **CI** workflow manually on the release branch before merging; pull requests created with the default GitHub token do not automatically trigger CI.
-3. After merging, run **Release Please** again on `master` to create a draft release. Review and publish the draft when ready.
-
-GitHub Actions must be allowed to create pull requests in the repository settings. This workflow uses the built-in GitHub token and does not need model credentials.
-
 ## License
 
 Canvas is available under the [MIT License](LICENSE).
+
+## Acknowledgements
+
+The task-specific verification and evidence-based review practices are inspired by Lauren Tan’s [pstack](https://github.com/cursor/plugins/tree/main/pstack), including its [bug-fix](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/bug-fix.md) and [interrogate](https://github.com/cursor/plugins/blob/main/pstack/skills/interrogate/SKILL.md) workflows.

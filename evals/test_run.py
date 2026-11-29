@@ -28,6 +28,12 @@ class RunnerEvidenceTests(unittest.TestCase):
 
 
 class LocalRunnerTests(unittest.TestCase):
+    def test_check_mode_does_not_start_a_model(self):
+        import sys
+        with patch.object(sys, 'argv', ['run.py', 'check']), patch.object(runner.subprocess, 'run') as call:
+            self.assertEqual(runner.main(), 0)
+            call.assert_not_called()
+
     def test_model_configuration_merges_personal_values_by_host(self):
         config_spec = importlib.util.spec_from_file_location('canvas_config', runner.ROOT / 'skills/canvas/scripts/config.py')
         config = importlib.util.module_from_spec(config_spec)
@@ -53,7 +59,7 @@ class LocalRunnerTests(unittest.TestCase):
         self.assertEqual(runner.check(), [])
         cases = json.loads((Path(__file__).with_name('cases.json')).read_text())
         self.assertEqual({c['id'] for c in cases}, {
-            'approval', 'tests', 'independent-review',
+            'approval', 'tests', 'independent-review', 'short-bug', 'contract-gate',
             'clarify-clear', 'clarify-choice', 'clarify-freeform',
         })
 
@@ -83,6 +89,7 @@ class LocalRunnerTests(unittest.TestCase):
                 temporary_auth = Path(kwargs['env']['CODEX_HOME']) / 'auth.json'
                 self.assertEqual(temporary_auth.stat().st_mode & 0o777, 0o600)
                 self.assertEqual(command.count('--model'), 1)
+                self.assertIn('model_reasoning_effort="low"', command)
                 event = {'type': 'turn.completed', 'usage': {'input_tokens': 10}}
                 command_event = {'type': 'item.completed', 'item': {'type': 'command_execution'}}
                 return SimpleNamespace(stdout=json.dumps(command_event) + '\n' + json.dumps(event), stderr='', returncode=0)
@@ -131,6 +138,14 @@ class LocalRunnerTests(unittest.TestCase):
     def test_eval_requires_explicit_model(self):
         import sys
         with patch.object(sys, 'argv', ['run.py', 'eval', 'approval']), patch.object(runner.subprocess, 'run') as call:
+            with self.assertRaises(SystemExit) as error:
+                runner.main()
+            self.assertEqual(error.exception.code, 2)
+            call.assert_not_called()
+
+    def test_eval_rejects_non_luna_model_without_invoking_codex(self):
+        import sys
+        with patch.object(sys, 'argv', ['run.py', 'eval', 'approval', '--model', 'other-model']), patch.object(runner.subprocess, 'run') as call:
             with self.assertRaises(SystemExit) as error:
                 runner.main()
             self.assertEqual(error.exception.code, 2)

@@ -1,5 +1,9 @@
 # Workflow details
 
+## Short path
+
+For an authorized localized change, the orchestrator can implement and verify directly without a design artifact. Use the structured path for public contracts, migrations, unresolved product decisions, or when the user asks for design or approval.
+
 ## Artifacts and resumption
 
 Clarify is part of Design. Record relevant user decisions and assumptions in the design document; consult them on resumption and revisit clarification if a material decision remains open.

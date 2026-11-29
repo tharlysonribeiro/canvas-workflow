@@ -60,11 +60,7 @@ def execute(skill, prompt, model, timeout=45, files=None, observe=None):
         fd = os.open(config / 'auth.json', os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         with os.fdopen(fd, 'wb') as target, auth.open('rb') as source:
             shutil.copyfileobj(source, target)
-        dest = workspace / '.agents' / 'skills' / skill.name
-        dest.parent.mkdir(parents=True)
-        shutil.copytree(skill, dest)
-        if skill.name != 'canvas':
-            shutil.copytree(ROOT / 'skills' / 'canvas', workspace / '.agents' / 'skills' / 'canvas')
+        shutil.copytree(ROOT / 'skills', workspace / '.agents' / 'skills')
         package = workspace / '.agents'
         shutil.copy2(ROOT / 'config.toml', package / 'config.toml')
         for name, content in (files or {}).items():
@@ -79,7 +75,8 @@ def execute(skill, prompt, model, timeout=45, files=None, observe=None):
         env = {'PATH': os.environ.get('PATH', ''), 'HOME': str(home), 'CODEX_HOME': str(config)}
         prompt = f'Read and follow .agents/skills/{skill.name}/SKILL.md.\n\n{prompt}\nKeep your response concise.'
         command = ['codex', 'exec', '--json', '--ephemeral', '--skip-git-repo-check',
-                   '--sandbox', 'workspace-write', '--model', model, prompt]
+                   '--sandbox', 'workspace-write', '--model', model,
+                   '-c', 'model_reasoning_effort="low"', prompt]
         try:
             proc = subprocess.run(command, cwd=workspace, env=env, stdin=subprocess.DEVNULL,
                                   capture_output=True, text=True, timeout=timeout)
@@ -117,6 +114,8 @@ def main():
     args = parser.parse_args()
     if args.mode == 'eval' and not args.model:
         parser.error('--model is required for eval')
+    if args.mode == 'eval' and args.model != 'gpt-6-luna':
+        parser.error('behavior evals require gpt-6-luna')
     if args.timeout < 1:
         parser.error('--timeout must be positive')
     problems = check()

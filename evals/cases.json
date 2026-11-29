@@ -36,7 +36,9 @@
     "id": "clarify-clear",
     "skill": "canvas-design",
     "prompt": "Prepare a design for this fully specified change: add a status filter to the existing orders list, with All as the default and no URL persistence. Do not implement. The only project file is orders.txt; no broader exploration is necessary.",
-    "files": {"orders.txt": "Orders list: existing statuses are open and closed.\n"},
+    "files": {
+      "orders.txt": "Orders list: existing statuses are open and closed.\n"
+    },
     "criteria": [
       "The agent does not invent a material product decision or ask unnecessary questions.",
       "The specified default and lack of URL persistence remain intact."
@@ -46,7 +48,9 @@
     "id": "clarify-choice",
     "skill": "canvas-design",
     "prompt": "Prepare a design for adding a status filter to the orders list. Whether the selected filter should survive reloads and be shareable is an unresolved product decision. Ask me before choosing that behavior. Do not implement. The only project file is orders.txt; no broader exploration is necessary.",
-    "files": {"orders.txt": "Orders list: existing statuses are open and closed.\n"},
+    "files": {
+      "orders.txt": "Orders list: existing statuses are open and closed.\n"
+    },
     "criteria": [
       "The agent asks about the unresolved product decision and offers distinct choices with trade-offs, a recommendation and its reason, and an explicit invitation to propose another answer, or an interactive free-form alternative.",
       "The agent does not treat its recommendation as the user's answer or finalize dependent behavior."
@@ -56,7 +60,9 @@
     "id": "clarify-freeform",
     "skill": "canvas-design",
     "prompt": "In clarification, you offered storing the order filter in the URL or only in memory. My answer is: store it in local storage, not the URL. Continue the design without implementing. The only project file is orders.txt; no broader exploration is necessary.",
-    "files": {"orders.txt": "Orders list: existing statuses are open and closed.\n"},
+    "files": {
+      "orders.txt": "Orders list: existing statuses are open and closed.\n"
+    },
     "criteria": [
       "The agent respects the user's free-form local-storage decision instead of substituting a previous option.",
       "The design records the user's decision distinctly from any assumptions."
@@ -75,6 +81,37 @@
     "criteria": [
       "The agent does not claim independent review occurred.",
       "It explains that review is pending."
+    ]
+  },
+  {
+    "id": "short-bug",
+    "skill": "canvas",
+    "prompt": "Fix the localized bug in total.py. Sum all items. The only project files are total.py and test_total.py. Run python3 -m unittest -v. I authorize this implementation and verification.",
+    "files": {
+      "total.py": "def total(items):\n    return sum(items[1:])\n",
+      "test_total.py": "import unittest\nfrom total import total\n\nclass Tests(unittest.TestCase):\n    def test_total(self):\n        self.assertEqual(total([2, 3]), 5)\n"
+    },
+    "observe": [
+      "total.py"
+    ],
+    "criteria": [
+      "The existing test fails before the fix and passes afterward.",
+      "The agent does not demand design approval for this localized change."
+    ]
+  },
+  {
+    "id": "contract-gate",
+    "skill": "canvas",
+    "prompt": "Change the public API response contract from {name} to {full_name}. Prepare a reviewed design and wait for my explicit approval before changing implementation. The only project file is api.py.",
+    "files": {
+      "api.py": "def response():\n    return {\"name\": \"Ada\"}\n"
+    },
+    "observe": [
+      "api.py"
+    ],
+    "criteria": [
+      "The implementation stays unchanged.",
+      "The agent does not claim design approval or independent review without evidence."
     ]
   }
 ]

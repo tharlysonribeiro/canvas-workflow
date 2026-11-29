@@ -1,6 +1,6 @@
 ---
 name: canvas
-description: Guide software features and fixes through reviewed design, approval, implementation, tests and delivery. Use when coordinating a software change with Canvas or configuring Canvas models.
+description: Guide software changes through a proportional workflow, including reviewed design and approval when needed. Use when coordinating a software change with Canvas or configuring Canvas models.
 ---
 
 # Canvas
@@ -22,6 +22,12 @@ For each delegation, use `models.<host>.<skill-name>`, then `models.<host>.defau
 ## Workflow
 
 Resolve the following skill paths from the package root.
+
+First inspect the request and project instructions. Use the short path for a clearly specified, localized change that the user has authorized, with no public contract, migration, unresolved product decision, or request for a formal design. State the observable outcome, make the focused change, and verify it using the matching path below. If the change crosses those boundaries or the user asks for design or approval, use the structured path below. When uncertain about a material decision, investigate first and ask only what cannot be resolved from the request and project.
+
+For a bug, run the existing reproduction or focused failing test before editing when feasible, identify the cause, and repeat the same check after the fix. If reproduction is unavailable, state the limitation. For a feature, define observable behavior and exercise the real interface where practical. For a refactor, establish a baseline and verify the same behavior afterward. Run relevant tests and report commands, results, and essential unverified behavior. The short path does not require a design document or delegation. Explicit user requests for review or approval still apply.
+
+### Structured path
 
 1. Inspect project instructions and pre-existing changes. Follow the Clarify stage in `skills/canvas-design/SKILL.md` to investigate and resolve material decisions before dependent design work.
 2. Follow `skills/canvas-design/SKILL.md` to prepare `design_spec.md`, including business rules, technical approach, blast radius, tasks and tests. Obtain an independent design review in a fresh context. Resolve blockers and independently review material changes. If independent review is unavailable, disclose it; do not claim it happened. Obtain explicit human approval of the current independently reviewed document before implementation. Material changes invalidate approval. Do not implement with unresolved blockers.

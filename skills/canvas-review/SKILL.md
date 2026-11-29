@@ -27,4 +27,4 @@ Check actual test evidence, including versionable regression tests, commands and
 
 ## Findings and readiness
 
-Return findings with evidence, impact and the smallest useful remedy to the orchestrator. The orchestrator records them in `design_spec.md`, preserving previous review entries; a read-only reviewer does not edit files. State ready, ready with caveats, or not ready with reasons. Write in the configured language.
+Return findings with the scenario, evidence, impact and the smallest useful remedy to the orchestrator. Reproduce a suspected failure when practical and distinguish confirmed failures from plausible unverified risks. The orchestrator records them in `design_spec.md`, preserving previous review entries; a read-only reviewer does not edit files. State ready, ready with caveats, or not ready with reasons. Write in the configured language.

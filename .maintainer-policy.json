@@ -2,15 +2,6 @@
   "schema_version": 1,
   "repository": "tharlysonribeiro/canvas-workflow",
   "base_branch": "master",
-  "versioning": {
-    "tool": "Release Please",
-    "workflow": ".github/workflows/release-please.yml",
-    "trigger": "manual",
-    "manifests": [
-      ".codex-plugin/plugin.json",
-      ".claude-plugin/plugin.json"
-    ]
-  },
   "gates": {
     "local_commands": [
       "python3 evals/run.py check",
